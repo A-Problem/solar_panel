@@ -1,7 +1,14 @@
 from fetch_and_filter import request_webdata
 from fetch_and_filter import filter_webdata
 from write import append_solar_data
+import logging
+import requests
 
-text = request_webdata()
-p_today, p_total = filter_webdata(text)
-append_solar_data(p_today, p_total)
+logging.basicConfig(filename=r"C:\Users\simon\Documents\Kode\solar_panel\data\errors.log",
+                    format="%(asctime)s %(message)s")
+
+try:
+    p_today, p_total = filter_webdata(request_webdata())
+    append_solar_data(p_today, p_total)
+except (requests.RequestException, ValueError, OSError):
+    logging.exception("Reading failed")

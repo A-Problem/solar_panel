@@ -10,7 +10,7 @@ def get_date_and_time():
 def append_solar_data(p_today, p_total):
     date, time = get_date_and_time()
     path = r"C:\Users\simon\Documents\Kode\solar_panel\data\solar_data_test.csv"
-    with open(path, "a") as f:
+    with open(path, "a", encoding="utf-8") as f:
         f.write(f"\n{date};{time};{p_today};{p_total}")
 
 
