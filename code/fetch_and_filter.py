@@ -2,11 +2,11 @@ import requests
 import re
 from datetime import datetime
 
-def request_webdata(): # .122 is a static IP for the /24 network
+def request_webdata(): # .122 is a static IP for my /24 network
     r = requests.get("http://192.168.1.122/status.html",
                     auth=("admin", "admin"), timeout=10)
 
-    path = r"C:\Users\simon\Documents\Kode\solar_panel\latest_webdata.txt"
+    path = r"C:\Users\simon\Documents\Kode\solar_panel\data\latest_webdata.txt"
     with open(path, "w") as f:
         f.write(f"{datetime.now()}\n{r.text}")
     
@@ -20,7 +20,7 @@ def request_webdata(): # .122 is a static IP for the /24 network
         
 
 def filter_webdata(data):
-    power_today = (re.search(r'webdata_today_e = "([^"]*)"', data)).group(1)
+    power_today = (re.search(r'webdata_today_e = "([^"]*)"', data)).group(1) # Only need the number so we use .group(1)
     # print(f"[filter_webdata] : power_today: {power_today}")
     power_total = (re.search(r'webdata_total_e = "([^"]*)"', data)).group(1)
     # print(f"[filter_webdata] : power_total: {power_total}")
