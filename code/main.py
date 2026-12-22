@@ -12,3 +12,6 @@ try:
     append_solar_data(p_today, p_total)
 except (requests.RequestException, ValueError, OSError):
     logging.exception("Reading failed")
+
+import sys
+print("lol: ",sys.executable.replace("python.exe", "pythonw.exe"))

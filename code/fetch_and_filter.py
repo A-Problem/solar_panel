@@ -4,7 +4,7 @@ from datetime import datetime
 
 def request_webdata(): # .122 is a static IP for my /24 network
     r = requests.get("http://192.168.1.122/status.html",
-                    auth=("admin", "lol"), timeout=10)
+                    auth=("admin", "admin"), timeout=10)
     print("Web Request Status:", r.status_code)
     r.raise_for_status() # Raises exception if request fails or some other exception occurs
 
