@@ -9,7 +9,7 @@ logging.basicConfig(filename=r"C:\Users\simon\Documents\Kode\solar_panel\data\er
 
 try:
     p_today, p_total, success, status = filter_webdata(request_webdata())
-    append_solar_data(p_today, p_total)
+    append_solar_data(p_today, p_total, success, status)
 
 except requests.Timeout:
     logging.error("Timeout: Request timed out")
@@ -32,7 +32,7 @@ except PermissionError:
     append_solar_data(0.0, 0.0, "False", "PermissionError")
 
 except Exception as e:
-    logging.exception(f"Error:\n{e}")
+    logging.exception(f"Error: {e}")
     append_solar_data(0.0, 0.0, "False", "Unkown")
 
 # import sys
