@@ -1,5 +1,7 @@
 # This file contains functions converting clock time and dates into numbers which allows for accurate graphing with respect to time 
 
+# Turns out pandas has a function (to_datetime) that does everything here way better, so I'm just using that instead
+
 def date_to_nr(date): # Recieves a date
     # Days elapsed in year at start of month:
     #                      01  02  03  04  05   06   07   08   09   10   11   12
